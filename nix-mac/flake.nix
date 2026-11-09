@@ -96,8 +96,7 @@
         dyff
         terragrunt
 
-        # breaks due to python3.14-fabric-3.2.3
-        #azure-cli
+        azure-cli
         awscli2
 
         # languages

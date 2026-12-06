@@ -211,7 +211,7 @@
     vlc
     gimp3
     yacreader
-    libsForQt5.qt5.qtimageformats # webp support for yacreader
+    qt5.qtimageformats # webp support for yacreader
     spotify
     calibre
     ffmpeg

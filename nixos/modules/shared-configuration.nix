@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{ config, lib, pkgs, llm-agents, ... }:
 
 {
   nix.settings = {
@@ -161,6 +161,7 @@
     cmake
     godotPackages_4_6.godot
     claude-code
+    llm-agents.antigravity-cli
 
     # networking
     wget

@@ -2,6 +2,10 @@
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     home-manager = {
       url = "github:nix-community/home-manager/release-26.11";
       # The `follows` keyword in inputs is used for inheritance.
@@ -11,7 +15,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = { self, nixpkgs, nixpkgs-unstable, home-manager }:
+  nixConfig = {
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
+  };
+  outputs = { self, nixpkgs, nixpkgs-unstable, llm-agents, home-manager }:
   let
     overlay-unstable = final: prev: {
       unstable = import nixpkgs-unstable {
@@ -23,6 +31,9 @@
     mkNixosConfiguration = { system, conf }:
       nixpkgs.lib.nixosSystem {
         inherit system;
+        specialArgs = {
+          llm-agents = llm-agents.packages.${system};
+        };
         modules = [
           ({ config, pkgs, ... }: { nixpkgs.overlays = [ overlay-unstable ]; })
           conf

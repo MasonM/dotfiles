@@ -51,6 +51,10 @@
         system = "x86_64-linux";
         conf = ./hosts/motile/configuration.nix;
       };
+      system76 = mkNixosConfiguration {
+        system = "x86_64-linux";
+        conf = ./hosts/system76/configuration.nix;
+      };
     };
   };
 }

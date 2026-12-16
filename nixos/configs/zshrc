@@ -14,3 +14,4 @@ setopt nosharehistory
 unsetopt correctall
 eval "$(atuin init --disable-up-arrow zsh)"
 alias gti=git
+export DIRENV_LOG_FORMAT=""

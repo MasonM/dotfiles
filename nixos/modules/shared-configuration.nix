@@ -189,10 +189,11 @@
     openjdk
     gcc
     uv
+    nodejs
 
     # desktop
     keepassxc
-    vscode
+    pkgs.unstable.vscode
     workrave
     zoom-us
     kdePackages.partitionmanager

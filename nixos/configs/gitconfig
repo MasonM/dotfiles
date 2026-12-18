@@ -1,6 +1,6 @@
 [core]
         editor = vim
-        pager = delta --diff-so-fancy --max-line-length 0
+        pager = delta --diff-so-fancy
 [user]
         name = Mason Malone
         email = 651224+MasonM@users.noreply.github.com
